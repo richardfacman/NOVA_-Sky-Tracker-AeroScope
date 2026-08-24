@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">Sky Tracker</string>
+    <string name="title_main">SKY TRACKER</string>
+    <string name="gps_searching">GPS: SEARCHING</string>
+    <string name="gps_status_format">GPS: %s</string>
+    <string name="sensors_ready">SENSORS: READY</string>
+    <string name="target_sirius">TARGET: SIRIUS</string>
+    <string name="sky_radar_mode">SKY RADAR MODE</string>
+    <string name="nav_sky">SKY</string>
+    <string name="nav_targets">TARGETS</string>
+    <string name="nav_tonight">TONIGHT</string>
+    <string name="nav_satellites">SATELLITES</string>
+    <string name="nav_nav">NAV</string>
+    <string name="nav_field">FIELD</string>
+</resources>
