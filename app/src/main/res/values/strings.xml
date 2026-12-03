@@ -5,6 +5,9 @@
     <string name="gps_status_format">GPS: %s</string>
     <string name="sensors_ready">SENSORS: READY</string>
     <string name="target_sirius">TARGET: SIRIUS</string>
+    <string name="target_format">TARGET: %1$s</string>
+    <string name="target_locked_format">TARGET LOCKED: %1$s</string>
+    <string name="star_list_format">%1$s (Mag: %2$.2f)</string>
     <string name="sky_radar_mode">SKY RADAR MODE</string>
     <string name="nav_sky">SKY</string>
     <string name="nav_targets">TARGETS</string>
@@ -12,4 +15,14 @@
     <string name="nav_satellites">SATELLITES</string>
     <string name="nav_nav">NAV</string>
     <string name="nav_field">FIELD</string>
+    <string name="nav_earth">EARTH</string>
+    <string name="true_north">TRUE NORTH</string>
+    <string name="heading_format">%.1f°</string>
+    <string name="heading_format_initial">0.0°</string>
+    <string name="true_hdg_label">TRUE HDG: </string>
+    <string name="mag_label">MAG: </string>
+    <string name="sensor_status_format">CONF: %1$d%% | %2$s</string>
+    <string name="moon_info_format">MOON: %1$s (%2$d%%)</string>
+    <string name="location_format">LAT: %1$.4f  LON: %2$.4f  ID: %3$s</string>
+    <string name="waypoint_format">WP: %1$s | DIST: %2$.0fm | BRG: %3$.0f°</string>
 </resources>

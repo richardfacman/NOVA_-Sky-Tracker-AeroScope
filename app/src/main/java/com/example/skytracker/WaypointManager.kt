@@ -1,5 +1,7 @@
 package com.example.skytracker
 
+import android.content.Context
+import android.content.SharedPreferences
 import kotlin.math.*
 
 /**
@@ -13,10 +15,36 @@ data class Waypoint(
 )
 
 object WaypointManager {
+    private const val PREFS_NAME = "sky_tracker_waypoints"
+    private const val KEY_WAYPOINTS = "waypoints_list"
     private val waypoints = mutableListOf<Waypoint>()
+    private var prefs: SharedPreferences? = null
+
+    fun init(context: Context) {
+        prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        loadFromDisk()
+    }
 
     fun saveWaypoint(name: String, lat: Double, lon: Double) {
-        waypoints.add(Waypoint(name, lat, lon))
+        val wp = Waypoint(name, lat, lon)
+        waypoints.add(wp)
+        saveToDisk()
+    }
+
+    private fun saveToDisk() {
+        val data = waypoints.joinToString("|") { "${it.name},${it.lat},${it.lon},${it.timestamp}" }
+        prefs?.edit()?.putString(KEY_WAYPOINTS, data)?.apply()
+    }
+
+    private fun loadFromDisk() {
+        val data = prefs?.getString(KEY_WAYPOINTS, null) ?: return
+        waypoints.clear()
+        data.split("|").forEach { entry ->
+            val parts = entry.split(",")
+            if (parts.size == 4) {
+                waypoints.add(Waypoint(parts[0], parts[1].toDouble(), parts[2].toDouble(), parts[3].toLong()))
+            }
+        }
     }
 
     fun getWaypoints(): List<Waypoint> = waypoints

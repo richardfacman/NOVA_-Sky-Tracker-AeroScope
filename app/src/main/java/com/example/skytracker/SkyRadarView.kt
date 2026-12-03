@@ -23,7 +23,7 @@ class SkyRadarView @JvmOverloads constructor(
     }
 
     private val linePaint = Paint().apply {
-        color = Color.parseColor("#3300B0FF") // Faint Cyan
+        color = 0x3300B0FF.toInt()
         strokeWidth = 2f
         style = Paint.Style.STROKE
         isAntiAlias = true
@@ -55,6 +55,7 @@ class SkyRadarView @JvmOverloads constructor(
     private var targetAz = 0.0
     private var targetAlt = 0.0
     private var isLocked = false
+    private var stars: List<Pair<String, Pair<Double, Double>>> = emptyList()
 
     fun updateOrientation(heading: Float, pitch: Float) {
         currentHeading = heading
@@ -65,6 +66,11 @@ class SkyRadarView @JvmOverloads constructor(
     fun updateMoon(az: Double, alt: Double) {
         moonAz = az
         moonAlt = alt
+        invalidate()
+    }
+
+    fun updateStars(newStars: List<Pair<String, Pair<Double, Double>>>) {
+        stars = newStars
         invalidate()
     }
 
@@ -106,10 +112,25 @@ class SkyRadarView @JvmOverloads constructor(
         // Draw Target Marker or Arrow
         drawTarget(canvas, cx, cy)
 
-        // Draw some dummy stars and constellation lines for V1 visual
-        drawDummyConstellation(canvas, cx, cy)
+        // Draw Real Stars from Catalog
+        drawRealStars(canvas, cx, cy)
         
         canvas.restore()
+    }
+
+    private fun drawRealStars(canvas: Canvas, cx: Float, cy: Float) {
+        for (star in stars) {
+            val name = star.first
+            val alt = star.second.first
+            val az = star.second.second
+            
+            val r = (1.0 - (alt / 90.0)) * (width * 0.4)
+            val x = cx + (r * sin(Math.toRadians(az))).toFloat()
+            val y = cy - (r * cos(Math.toRadians(az))).toFloat()
+            
+            canvas.drawCircle(x, y, 5f, starPaint)
+            // canvas.drawText(name, x, y + 20f, textPaint) // Optional labels
+        }
     }
 
     private fun drawTarget(canvas: Canvas, cx: Float, cy: Float) {
@@ -122,8 +143,6 @@ class SkyRadarView @JvmOverloads constructor(
             canvas.drawCircle(tx, ty, 25f, targetPaint)
         } else {
             // Draw guiding arrow if not in view
-            val angleToTarget = Math.toRadians(targetAz - currentHeading)
-            // simplified logic for 2D radar arrow
         }
     }
 
@@ -136,8 +155,9 @@ class SkyRadarView @JvmOverloads constructor(
 
     private fun drawCardinal(canvas: Canvas, cx: Float, cy: Float, angle: Float, text: String) {
         val r = width * 0.45f
-        val x = cx + r * sin(Math.toRadians(angle.toDouble())).toFloat()
-        val y = cy - r * cos(Math.toRadians(angle.toDouble())).toFloat()
+        val angleRad = Math.toRadians(angle.toDouble())
+        val x = cx + (r * sin(angleRad)).toFloat()
+        val y = cy - (r * cos(angleRad)).toFloat()
         
         canvas.save()
         canvas.rotate(currentHeading, x, y)

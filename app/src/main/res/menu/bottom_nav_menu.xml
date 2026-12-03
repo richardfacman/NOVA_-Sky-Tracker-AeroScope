@@ -13,11 +13,15 @@
         android:icon="@android:drawable/ic_menu_today"
         android:title="@string/nav_tonight" />
     <item
+        android:id="@+id/nav_satellites"
+        android:icon="@android:drawable/ic_menu_slideshow"
+        android:title="@string/nav_satellites" />
+    <item
+        android:id="@+id/nav_earth"
+        android:icon="@android:drawable/ic_menu_mapmode"
+        android:title="@string/nav_earth" />
+    <item
         android:id="@+id/nav_nav"
         android:icon="@android:drawable/ic_menu_mylocation"
         android:title="@string/nav_nav" />
-    <item
-        android:id="@+id/nav_field"
-        android:icon="@android:drawable/ic_menu_info_details"
-        android:title="@string/nav_field" />
 </menu>
