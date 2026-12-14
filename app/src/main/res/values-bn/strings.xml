@@ -1,0 +1,79 @@
+<resources>
+    <string name="app_name">স্কাই ট্র্যাকার</string>
+    <string name="title_main">স্কাই ট্র্যাকার</string>
+    <string name="gps_searching">জিপিএস: খোঁজা হচ্ছে</string>
+    <string name="gps_status_format">জিপিএস: %s</string>
+    <string name="sensors_ready">সেন্সর: প্রস্তুত</string>
+    <string name="target_sirius">লক্ষ্য: লুব্ধক</string>
+    <string name="target_format">লক্ষ্য: %1$s</string>
+    <string name="target_locked_format">লক্ষ্য নির্ধারিত: %1$s</string>
+    <string name="star_list_format">%1$s (ম্যাগনিটিউট: %2$.2f)</string>
+    <string name="sky_radar_mode">স্কাই রাডার মোড</string>
+    <string name="nav_sky">আকাশ</string>
+    <string name="nav_targets">লক্ষ্যবস্তু</string>
+    <string name="nav_tonight">আজ রাতে</string>
+    <string name="nav_satellites">কৃত্রিম উপগ্রহ</string>
+    <string name="nav_nav">ন্যাভিগেশন</string>
+    <string name="nav_field">ফিল্ড</string>
+    <string name="nav_earth">পৃথিবী</string>
+    <string name="true_north">প্রকৃত উত্তর</string>
+    <string name="heading_format">%.1f°</string>
+    <string name="heading_format_initial">0.0°</string>
+    <string name="true_hdg_label">প্রকৃত দিক: </string>
+    <string name="mag_label">ম্যাগনেটিক: </string>
+    <string name="sensor_status_format">আস্থা: %1$d%% | %2$s</string>
+    <string name="moon_info_format">চাঁদ: %1$s (%2$d%%)</string>
+    <string name="location_format">অক্ষোংশ: %1$.4f  দ্রাঘিমাংশ: %2$.4f  আইডি: %3$s</string>
+    <string name="waypoint_format">ডব্লিউপি: %1$s | দূরত্ব: %2$.0fm | দিক: %3$.0f°</string>
+
+    <!-- NOVA Navigation Tabs -->
+    <string name="tab_home">হোম</string>
+    <string name="tab_skylens">স্কাই লেন্স</string>
+    <string name="tab_radar">রাডার</string>
+    <string name="tab_missions">মিশন</string>
+    <string name="tab_memory">মেমরি</string>
+    <string name="tab_ai">এআই</string>
+
+    <!-- NOVA Feature Labels -->
+    <string name="whats_above_you">আপনার মাথার উপরে কী আছে?</string>
+    <string name="explore_the_sky">আকাশ পর্যবেক্ষণ করুন</string>
+    <string name="tonights_mission">আজকের রাতের মিশন</string>
+    <string name="can_i_see_the_stars">আজ রাতে কি তারা দেখা যাবে?</string>
+    <string name="why_does_nova_think_this">নোভা কেন এমন মনে করে?</string>
+    <string name="my_sky_journey">আমার আকাশ যাত্রা</string>
+    <string name="hilal_sighting_prediction">হিলাল চাঁদ দেখার পূর্বাভাস</string>
+    <string name="solar_safety_warning">সূর্য পর্যবেক্ষণে সতর্কতা</string>
+
+    <!-- Guardian & Diagnostics -->
+    <string name="guardian_hud_title">গার্ডিয়ান নাইট ভিশন এইচইউডি</string>
+    <string name="guardian_red_mode">ট্যাকটিক্যাল রেড মোড সক্রিয়</string>
+    <string name="diagnostics_title">সেন্সর ডায়াগনস্টিকস ও সততা</string>
+    <string name="onboarding_welcome">নোভা স্কাই ইন্টেলিজেন্সে স্বাগতম</string>
+
+    <!-- Notification Settings -->
+    <string name="settings_notifications">নোটিফিকেশন সেটিংস</string>
+    <string name="settings_master_switch">স্কাই নোটিফিকেশন সক্রিয় করুন</string>
+    <string name="settings_quiet_hours">নীরব সময় (রাতের সতর্কতা বন্ধ রাখুন)</string>
+    <string name="settings_quiet_hours_start">নীরব সময় শুরুর সময়</string>
+    <string name="settings_quiet_hours_end">নীরব সময় শেষের সময়</string>
+
+    <!-- NOVA Labs & Experimental Features -->
+    <string name="title_labs">পরীক্ষামূলক ল্যাবস</string>
+    <string name="labs_experimental_banner">পরীক্ষামূলক ও যাচাইহীন বৈশিষ্ট্য — সতর্কতার সাথে ব্যবহার করুন</string>
+    <string name="labs_explanation">এই বৈশিষ্ট্যগুলি পরীক্ষামূলক এবং এখনও বাহ্যিক রেফারেন্স ডেটাসেটের সাথে সম্পূর্ণ যাচাইকরণ পরীক্ষায় উত্তীর্ণ হয়নি। এগুলি ডিফল্টভাবে বন্ধ থাকে।</string>
+    <string name="lab_hilal_title">হিলাল চাঁদ দেখা</string>
+    <string name="lab_hilal_desc">হিলাল চাঁদের দৃশ্যমানতার পূর্বাভাস। চাঁদের অবস্থান ত্রুটি (০.১৩°..০.৪৫°) লক্ষ্য সীমার বেশি হওয়ায় বন্ধ।</string>
+    <string name="lab_photo_solver_title">আকাশ ছবি সলভার</string>
+    <string name="lab_photo_solver_desc">তারার ছবি প্লেট সলভার। টেস্ট রিসোর্সে নমুনার ছবি অনুপস্থিত।</string>
+    <string name="lab_real_terrain_title">প্রকৃত দিগন্ত ডিইএম ভূখণ্ড</string>
+    <string name="lab_real_terrain_desc">ডিইএম ভূখণ্ডের দিগন্ত প্রোফাইল। রেফারেন্স ফোল্ডারে ডিইএম ফাইল অনুপস্থিত।</string>
+    <string name="lab_point_together_title">পয়েন্ট টুগেদার পিটুপি সিঙ্ক</string>
+    <string name="lab_point_together_desc">মাল্টি-ডিভাইস পিটুপি স্থানিক সিঙ্ক সিস্টেম। হার্ডওয়্যার পরীক্ষা অপেক্ষমাণ।</string>
+    <string name="lab_sky_meter_title">আকাশের আলো দূষণ মিটার</string>
+    <string name="lab_sky_meter_desc">ক্যামেরা ভিত্তিক আলোর পরিমাপক। সেন্সর ক্যালিব্রেশন অপেক্ষমাণ।</string>
+    <string name="lab_magnetic_map_title">ভূ-চৌম্বকীয় এনোমালি ম্যাপ</string>
+    <string name="lab_magnetic_map_desc">স্থানীয় চৌম্বকীয় এনোমালি মানচিত্র। WMM 2025 রেফারেন্স ডেটাসেট অপেক্ষমাণ।</string>
+    <string name="lab_global_explorer_title">গ্লোবাল স্টারগেজিং এক্সপ্লোরার</string>
+    <string name="lab_global_explorer_desc">বিশ্বব্যাপী অন্ধকার আকাশ নির্দেশিকা। পোস্টজিআইএস স্থানিক তথ্য যাচাই অপেক্ষমাণ।</string>
+    <string name="approximate_pass">আনুমানিক</string>
+</resources>

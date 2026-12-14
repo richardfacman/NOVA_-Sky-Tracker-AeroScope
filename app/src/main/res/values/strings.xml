@@ -25,4 +25,55 @@
     <string name="moon_info_format">MOON: %1$s (%2$d%%)</string>
     <string name="location_format">LAT: %1$.4f  LON: %2$.4f  ID: %3$s</string>
     <string name="waypoint_format">WP: %1$s | DIST: %2$.0fm | BRG: %3$.0f°</string>
+
+    <!-- NOVA Navigation Tabs -->
+    <string name="tab_home">HOME</string>
+    <string name="tab_skylens">SKY LENS</string>
+    <string name="tab_radar">RADAR</string>
+    <string name="tab_missions">MISSIONS</string>
+    <string name="tab_memory">MEMORY</string>
+    <string name="tab_ai">AI</string>
+
+    <!-- NOVA Feature Labels -->
+    <string name="whats_above_you">WHAT\'S ABOVE YOU?</string>
+    <string name="explore_the_sky">EXPLORE THE SKY</string>
+    <string name="tonights_mission">TONIGHT\'S MISSION</string>
+    <string name="can_i_see_the_stars">CAN I SEE THE STARS TONIGHT?</string>
+    <string name="why_does_nova_think_this">WHY DOES NOVA THINK THIS?</string>
+    <string name="my_sky_journey">MY SKY JOURNEY</string>
+    <string name="hilal_sighting_prediction">HILAL CRESCENT PREDICTION</string>
+    <string name="solar_safety_warning">SOLAR OBSERVATION SAFETY WARNING</string>
+
+    <!-- Guardian & Diagnostics -->
+    <string name="guardian_hud_title">GUARDIAN NIGHT VISION HUD</string>
+    <string name="guardian_red_mode">TACTICAL RED-ONLY MODE ACTIVE</string>
+    <string name="diagnostics_title">SENSOR DIAGNOSTICS &amp; INTEGRITY</string>
+    <string name="onboarding_welcome">WELCOME TO NOVA SKY INTELLIGENCE</string>
+
+    <!-- Notification Settings -->
+    <string name="settings_notifications">NOTIFICATION SETTINGS</string>
+    <string name="settings_master_switch">Enable Sky Event Notifications</string>
+    <string name="settings_quiet_hours">Quiet Hours (Suppress Night Alerts)</string>
+    <string name="settings_quiet_hours_start">Quiet Hours Start Time</string>
+    <string name="settings_quiet_hours_end">Quiet Hours End Time</string>
+
+    <!-- NOVA Labs & Experimental Features -->
+    <string name="title_labs">EXPERIMENTAL LABS</string>
+    <string name="labs_experimental_banner">EXPERIMENTAL &amp; UNVERIFIED FEATURES — USE WITH CAUTION</string>
+    <string name="labs_explanation">These features are experimental and have not yet passed full verification tests against external reference datasets. They remain OFF by default.</string>
+    <string name="lab_hilal_title">Hilal Crescent Sighting</string>
+    <string name="lab_hilal_desc">Hilal visibility predictions. Gated because Moon position error (0.13°..0.45°) exceeds 0.02° target tolerance.</string>
+    <string name="lab_photo_solver_title">Sky Photo Solver</string>
+    <string name="lab_photo_solver_desc">Starlight photo plate solver. Sample photo fixture absent from test resources.</string>
+    <string name="lab_real_terrain_title">Real-Horizon DEM Terrain</string>
+    <string name="lab_real_terrain_desc">SRTM elevation terrain occlusion. SRTM DEM raster tile absent from refs folder.</string>
+    <string name="lab_point_together_title">Point Together P2P Sync</string>
+    <string name="lab_point_together_desc">Multi-device P2P spatial alignment mesh pending hardware verification testing.</string>
+    <string name="lab_sky_meter_title">Sky Light Pollution Meter</string>
+    <string name="lab_sky_meter_desc">Camera photometric luminance light meter pending sensor calibration suite.</string>
+    <string name="lab_magnetic_map_title">Geomagnetic Anomaly Map</string>
+    <string name="lab_magnetic_map_desc">Local magnetic anomaly map overlay pending WMM 2025 reference dataset.</string>
+    <string name="lab_global_explorer_title">Global Stargazing Explorer</string>
+    <string name="lab_global_explorer_desc">Global dark sky preserve directory pending backend PostGIS spatial verification.</string>
+    <string name="approximate_pass">Approximate</string>
 </resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.skytracker.astronomy.skymeter.SkyMeterAndPrivacyTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-05T11:09:24.949Z" hostname="FOYSAL" time="0.008">
+  <properties/>
+  <testcase name="testSkyMeterMathOnSyntheticImages" classname="com.example.skytracker.astronomy.skymeter.SkyMeterAndPrivacyTest" time="0.004"/>
+  <testcase name="testMagneticAnomalyCalculation" classname="com.example.skytracker.astronomy.skymeter.SkyMeterAndPrivacyTest" time="0.004"/>
+  <testcase name="testConsentGatingNoUploadWhenDisabled" classname="com.example.skytracker.astronomy.skymeter.SkyMeterAndPrivacyTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

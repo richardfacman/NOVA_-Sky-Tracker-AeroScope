@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.skytracker.astronomy.missions.MissionsAndCounterfactualTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-05T11:09:24.046Z" hostname="FOYSAL" time="0.032">
+  <properties/>
+  <testcase name="testCountDistinctCalendarDaysAcrossTimezone" classname="com.example.skytracker.astronomy.missions.MissionsAndCounterfactualTest" time="0.008"/>
+  <testcase name="testNavigatorTrainingPolarsTolerance" classname="com.example.skytracker.astronomy.missions.MissionsAndCounterfactualTest" time="0.0"/>
+  <testcase name="testCounterfactualVisibilityComparison" classname="com.example.skytracker.astronomy.missions.MissionsAndCounterfactualTest" time="0.023"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

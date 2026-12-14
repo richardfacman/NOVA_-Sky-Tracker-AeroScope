@@ -281,6 +281,7 @@ export const receiverStations = pgTable(
     lat: doublePrecision("lat").notNull(),
     lon: doublePrecision("lon").notNull(),
     altitudeM: doublePrecision("altitude_m"),
+    locationGeom: text("location_geom"), // PostGIS Point geometry text representation
     status: varchar("status", { length: 50 }).notNull().default("ONLINE"),
     lastPing: timestamp("last_ping").notNull().defaultNow(),
     createdAt: timestamp("created_at").notNull().defaultNow(),
@@ -289,5 +290,84 @@ export const receiverStations = pgTable(
   (table) => [
     uniqueIndex("receiver_station_code_idx").on(table.stationCode),
     index("receiver_coords_idx").on(table.lat, table.lon),
+  ]
+);
+
+// 15. NOVA Anonymous Device Accounts Table
+export const deviceAccounts = pgTable(
+  "device_accounts",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    deviceId: varchar("device_id", { length: 255 }).notNull().unique(),
+    tokenHash: varchar("token_hash", { length: 255 }).notNull(),
+    createdAt: timestamp("created_at").notNull().defaultNow(),
+    revokedAt: timestamp("revoked_at"),
+  },
+  (table) => [
+    uniqueIndex("device_acc_device_id_idx").on(table.deviceId),
+  ]
+);
+
+// 16. NOVA Synced Observations Table (Privacy-Preserving Coarse Geohash, NO exact Lat/Lon)
+export const novaObservations = pgTable(
+  "nova_observations",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    deviceId: varchar("device_id", { length: 255 }).notNull(),
+    targetId: varchar("target_id", { length: 255 }).notNull(),
+    targetName: varchar("target_name", { length: 255 }).notNull(),
+    objectType: varchar("object_type", { length: 50 }).notNull(),
+    coarseGeohash: varchar("coarse_geohash", { length: 10 }).notNull(), // Level 5 (~5km cell)
+    coarseTimeBucket: varchar("coarse_time_bucket", { length: 50 }).notNull(),
+    evidenceFingerprint: varchar("evidence_fingerprint", { length: 255 }).notNull(),
+    notes: text("notes"),
+    createdAt: timestamp("created_at").notNull().defaultNow(),
+  },
+  (table) => [
+    index("nova_obs_device_id_idx").on(table.deviceId),
+    index("nova_obs_geohash_idx").on(table.coarseGeohash),
+  ]
+);
+
+// 17. NOVA Mission Progress Sync Table
+export const novaMissionSync = pgTable(
+  "nova_mission_sync",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    deviceId: varchar("device_id", { length: 255 }).notNull(),
+    missionId: varchar("mission_id", { length: 255 }).notNull(),
+    progress: integer("progress").notNull().default(0),
+    completedAt: timestamp("completed_at"),
+  },
+  (table) => [
+    index("nova_mission_device_id_idx").on(table.deviceId),
+  ]
+);
+
+// 18. NOVA Global Sky Explorer Aggregates Table (K-Anonymity Threshold k >= 5)
+export const novaExplorerAggregates = pgTable(
+  "nova_explorer_aggregates",
+  {
+    geohash: varchar("geohash", { length: 10 }).primaryKey(),
+    activeObserversCount: integer("active_observers_count").notNull().default(0),
+    flightDensityCount: integer("flight_density_count").notNull().default(0),
+    avgSkyVisibilityScore: integer("avg_sky_visibility_score").notNull().default(0),
+    updatedAt: timestamp("updated_at").notNull().defaultNow(),
+  }
+);
+
+// 19. Audit Logs Table for Admin Actions
+export const auditLogs = pgTable(
+  "audit_logs",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    action: varchar("action", { length: 255 }).notNull(),
+    actorId: varchar("actor_id", { length: 255 }).notNull(),
+    details: text("details"),
+    timestamp: timestamp("timestamp").notNull().defaultNow(),
+  },
+  (table) => [
+    index("audit_logs_actor_idx").on(table.actorId),
+    index("audit_logs_timestamp_idx").on(table.timestamp),
   ]
 );

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.skytracker.astronomy.AstroEngineTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-05T11:09:22.316Z" hostname="FOYSAL" time="0.325">
+  <properties/>
+  <testcase name="testEdgeCasesPolesEquatorDateLineLeapDayFarFuture" classname="com.example.skytracker.astronomy.AstroEngineTest" time="0.019"/>
+  <testcase name="testSaemundssonRefractionCorrection" classname="com.example.skytracker.astronomy.AstroEngineTest" time="0.027"/>
+  <testcase name="testSunriseAndSunsetEventsForDhakaAndSaidpur" classname="com.example.skytracker.astronomy.AstroEngineTest" time="0.123"/>
+  <testcase name="testMoonriseAndMoonsetEventsForDhaka" classname="com.example.skytracker.astronomy.AstroEngineTest" time="0.024"/>
+  <testcase name="testStarCatalogCoverageAndAttribution" classname="com.example.skytracker.astronomy.AstroEngineTest" time="0.117"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

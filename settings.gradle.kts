@@ -24,4 +24,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "Sky Tracker"
 include(":app")
- 
+include(":astronomy")

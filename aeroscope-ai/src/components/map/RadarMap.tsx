@@ -29,7 +29,6 @@ import {
   Plane,
   AlertTriangle,
   RefreshCw,
-  SunMoon,
 } from "lucide-react";
 
 const DEFAULT_CENTER: [number, number] = [-73.98513, 40.748817]; // NYC default
@@ -56,7 +55,7 @@ export default function RadarMap() {
   const [aircraft, setAircraft] = useState<AircraftPosition[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
-  const [dataSource, setDataSource] = useState<DataSourceType>("LIVE");
+  const [dataSource, setDataSource] = useState<DataSourceType>("STALE");
   const [lastUpdate, setLastUpdate] = useState<number | null>(null);
   const [stale, setStale] = useState<boolean>(false);
 
@@ -73,7 +72,6 @@ export default function RadarMap() {
   const [speedUnit, setSpeedUnit] = useState<"kt" | "kmh">("kt");
   const [viewMode, setViewMode] = useState<"map" | "table">("map");
   const [mapStyle, setMapStyle] = useState<string>("https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json");
-  const [dayNightOverlay, setDayNightOverlay] = useState<boolean>(false);
 
   // Load URL query parameter ?flight=ID on load
   useEffect(() => {
@@ -163,17 +161,13 @@ export default function RadarMap() {
     fetchTelemetry();
   }, [fetchTelemetry]);
 
-  // Fetch flight details when selectedId changes
+  // Fetch flight details ONLY when selectedId changes (NOT on every aircraft poll tick)
   useEffect(() => {
     if (!selectedId) {
       setSelectedAircraft(null);
       setFlightDetail(null);
       return;
     }
-
-    // Find in current aircraft list
-    const found = aircraft.find((a) => a.id.toLowerCase() === selectedId.toLowerCase());
-    if (found) setSelectedAircraft(found);
 
     const fetchDetail = async () => {
       setDetailLoading(true);
@@ -192,7 +186,7 @@ export default function RadarMap() {
     };
 
     fetchDetail();
-  }, [selectedId, aircraft]);
+  }, [selectedId]);
 
   // Sync selectedId with URL ?flight=ID
   const handleSelectAircraft = useCallback((target: AircraftPosition) => {
@@ -447,7 +441,8 @@ export default function RadarMap() {
       map.remove();
       mapRef.current = null;
     };
-  }, [viewMode, fetchTelemetry, handleSelectAircraft, selectedId]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [viewMode, fetchTelemetry, handleSelectAircraft]);
 
   // Update GeoJSON source when filteredAircraft or selectedId changes
   useEffect(() => {
@@ -589,7 +584,90 @@ export default function RadarMap() {
                   onValueChange={(val) => {
                     setMapStyle(val);
                     if (mapRef.current) {
-                      mapRef.current.setStyle(val);
+                      const map = mapRef.current;
+                      map.setStyle(val);
+                      map.once("style.load", () => {
+                        if (!map.getSource("aircraft-source")) {
+                          map.addSource("aircraft-source", {
+                            type: "geojson",
+                            data: { type: "FeatureCollection", features: [] },
+                            cluster: true,
+                            clusterMaxZoom: 6,
+                            clusterRadius: 50,
+                          });
+                        }
+                        if (!map.getSource("trajectory-source")) {
+                          map.addSource("trajectory-source", {
+                            type: "geojson",
+                            data: { type: "FeatureCollection", features: [] },
+                          });
+                        }
+                        if (!map.getLayer("trajectory-line")) {
+                          map.addLayer({
+                            id: "trajectory-line",
+                            type: "line",
+                            source: "trajectory-source",
+                            paint: {
+                              "line-color": "#38bdf8",
+                              "line-width": 3,
+                              "line-dasharray": [2, 2],
+                            },
+                          });
+                        }
+                        if (!map.getLayer("clusters")) {
+                          map.addLayer({
+                            id: "clusters",
+                            type: "circle",
+                            source: "aircraft-source",
+                            filter: ["has", "point_count"],
+                            paint: {
+                              "circle-color": "#0ea5e9",
+                              "circle-radius": ["step", ["get", "point_count"], 18, 10, 24, 50, 32],
+                              "circle-opacity": 0.85,
+                              "circle-stroke-width": 2,
+                              "circle-stroke-color": "#38bdf8",
+                            },
+                          });
+                        }
+                        if (!map.getLayer("cluster-count")) {
+                          map.addLayer({
+                            id: "cluster-count",
+                            type: "symbol",
+                            source: "aircraft-source",
+                            filter: ["has", "point_count"],
+                            layout: {
+                              "text-field": "{point_count_abbreviated}",
+                              "text-size": 12,
+                            },
+                            paint: { "text-color": "#ffffff" },
+                          });
+                        }
+                        if (!map.getLayer("unclustered-point")) {
+                          map.addLayer({
+                            id: "unclustered-point",
+                            type: "circle",
+                            source: "aircraft-source",
+                            filter: ["!", ["has", "point_count"]],
+                            paint: {
+                              "circle-color": [
+                                "case",
+                                ["==", ["get", "id"], selectedId || ""],
+                                "#f59e0b",
+                                "#06b6d4",
+                              ],
+                              "circle-radius": [
+                                "case",
+                                ["==", ["get", "id"], selectedId || ""],
+                                9,
+                                6,
+                              ],
+                              "circle-stroke-width": 2,
+                              "circle-stroke-color": "#ffffff",
+                            },
+                          });
+                        }
+                        fetchTelemetry();
+                      });
                     }
                   }}
                 >
@@ -603,18 +681,6 @@ export default function RadarMap() {
                   </SelectContent>
                 </Select>
               </div>
-
-              {/* Day/Night Terminator Toggle */}
-              <Button
-                onClick={() => setDayNightOverlay(!dayNightOverlay)}
-                variant={dayNightOverlay ? "default" : "outline"}
-                size="sm"
-                className={`h-8 text-xs ${dayNightOverlay ? "bg-amber-600 text-white" : "border-slate-800 bg-slate-950 text-slate-300"}`}
-                title="Toggle Solar Day/Night Overlay"
-              >
-                <SunMoon className="w-3.5 h-3.5 mr-1" />
-                {dayNightOverlay ? "Day/Night On" : "Day/Night"}
-              </Button>
 
               <Button
                 onClick={() => fetchTelemetry()}

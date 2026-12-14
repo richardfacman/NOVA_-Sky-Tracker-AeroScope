@@ -62,7 +62,23 @@ export default function AnalyticsPage() {
   }, []);
 
   // Filter raw flights
+  const now = Date.now();
+  const periodWindowMs =
+    dateRange === "24h"
+      ? 24 * 3600 * 1000
+      : dateRange === "7d"
+      ? 7 * 86400 * 1000
+      : dateRange === "30d"
+      ? 30 * 86400 * 1000
+      : 0;
+
   const filteredFlights = rawFlights.filter((f) => {
+    if (periodWindowMs > 0 && f.sourceTimestamp) {
+      if (now - f.sourceTimestamp > periodWindowMs) {
+        return false;
+      }
+    }
+
     if (selectedAirport !== "ALL") {
       const apt = selectedAirport.toUpperCase();
       if (f.origin?.toUpperCase() !== apt && f.destination?.toUpperCase() !== apt) {

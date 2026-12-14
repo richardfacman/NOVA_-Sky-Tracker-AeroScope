@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.skytracker.astronomy.visibility.SkyVisibilityScoreTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-05T11:09:24.993Z" hostname="FOYSAL" time="0.018">
+  <properties/>
+  <testcase name="testMissingFactorHandlingReturnsPartialLabel" classname="com.example.skytracker.astronomy.visibility.SkyVisibilityScoreTest" time="0.009"/>
+  <testcase name="testScoreMonotonicityWithCloudCover" classname="com.example.skytracker.astronomy.visibility.SkyVisibilityScoreTest" time="0.005"/>
+  <testcase name="testSlidingWindowFindsBest30MinInterval" classname="com.example.skytracker.astronomy.visibility.SkyVisibilityScoreTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

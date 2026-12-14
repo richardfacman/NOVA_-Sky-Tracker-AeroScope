@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.skytracker.astronomy.edgecases.HardwareEdgeCasesTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-05T11:09:23.233Z" hostname="FOYSAL" time="0.063">
+  <properties/>
+  <testcase name="test7_DateTimezoneAndDstShift" classname="com.example.skytracker.astronomy.edgecases.HardwareEdgeCasesTest" time="0.001"/>
+  <testcase name="test2_SevereMagneticInterference" classname="com.example.skytracker.astronomy.edgecases.HardwareEdgeCasesTest" time="0.036"/>
+  <testcase name="test8_NetworkDisconnectionOfflineFallback" classname="com.example.skytracker.astronomy.edgecases.HardwareEdgeCasesTest" time="0.02"/>
+  <testcase name="test3_PolesCoordinateTransformation" classname="com.example.skytracker.astronomy.edgecases.HardwareEdgeCasesTest" time="0.002"/>
+  <testcase name="test5_ZenithCulminationSingularity" classname="com.example.skytracker.astronomy.edgecases.HardwareEdgeCasesTest" time="0.001"/>
+  <testcase name="test9_StaleTelemetryExpiry" classname="com.example.skytracker.astronomy.edgecases.HardwareEdgeCasesTest" time="0.0"/>
+  <testcase name="test6_DayNightSolarTransition" classname="com.example.skytracker.astronomy.edgecases.HardwareEdgeCasesTest" time="0.001"/>
+  <testcase name="test1_GpsSignalLossFallback" classname="com.example.skytracker.astronomy.edgecases.HardwareEdgeCasesTest" time="0.0"/>
+  <testcase name="test4_EquatorCoordinateTransformation" classname="com.example.skytracker.astronomy.edgecases.HardwareEdgeCasesTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

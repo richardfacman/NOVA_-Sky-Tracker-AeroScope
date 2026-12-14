@@ -1,6 +1,12 @@
 *.iml
 .gradle
+.kotlin/
+**/build/
+/build/
+/app/build/
+/astronomy/build/
 /local.properties
+local.properties
 /.idea/caches
 /.idea/libraries
 /.idea/modules.xml
@@ -8,8 +14,12 @@
 /.idea/navEditor.xml
 /.idea/assetWizardSettings.xml
 .DS_Store
-/build
 /captures
 .externalNativeBuild
 .cxx
-local.properties
+*.log
+*.txt
+!docs/nova/refs/**
+!app/src/test/resources/refs/**
+
+docs/nova/refs/dem/*.hgt

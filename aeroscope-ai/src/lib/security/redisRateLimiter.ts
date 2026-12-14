@@ -14,25 +14,39 @@ export class RedisRateLimiter {
   }
 
   public isRedisConfigured(): boolean {
-    return Boolean(this.upstashUrl && this.upstashToken);
+    return Boolean(
+      (this.upstashUrl || process.env.UPSTASH_REDIS_REST_URL) &&
+      (this.upstashToken || process.env.UPSTASH_REDIS_REST_TOKEN)
+    );
   }
 
   async isRateLimited(
     key: string
-  ): Promise<{ limited: boolean; remaining: number; resetMs: number }> {
+  ): Promise<{ limited: boolean; remaining: number; resetMs: number; failClosed?: boolean }> {
     if (!this.isRedisConfigured()) {
+      if (process.env.NODE_ENV === "production") {
+        // Fail-closed in production if distributed Upstash Redis credentials are missing
+        return {
+          limited: true,
+          remaining: 0,
+          resetMs: this.windowMs,
+          failClosed: true,
+        };
+      }
       return this.memoryFallback.isRateLimited(key);
     }
 
     try {
+      const url = this.upstashUrl || process.env.UPSTASH_REDIS_REST_URL;
+      const token = this.upstashToken || process.env.UPSTASH_REDIS_REST_TOKEN;
       const redisKey = `ratelimit:${key}`;
       const windowSec = Math.ceil(this.windowMs / 1000);
 
       // Multi command via Upstash REST pipeline
-      const res = await fetch(`${this.upstashUrl}/pipeline`, {
+      const res = await fetch(`${url}/pipeline`, {
         method: "POST",
         headers: {
-          Authorization: `Bearer ${this.upstashToken}`,
+          Authorization: `Bearer ${token}`,
           "Content-Type": "application/json",
         },
         body: JSON.stringify([
@@ -42,6 +56,9 @@ export class RedisRateLimiter {
       });
 
       if (!res.ok) {
+        if (process.env.NODE_ENV === "production") {
+          return { limited: true, remaining: 0, resetMs: this.windowMs, failClosed: true };
+        }
         return this.memoryFallback.isRateLimited(key);
       }
 
@@ -62,6 +79,9 @@ export class RedisRateLimiter {
         resetMs: this.windowMs,
       };
     } catch {
+      if (process.env.NODE_ENV === "production") {
+        return { limited: true, remaining: 0, resetMs: this.windowMs, failClosed: true };
+      }
       return this.memoryFallback.isRateLimited(key);
     }
   }

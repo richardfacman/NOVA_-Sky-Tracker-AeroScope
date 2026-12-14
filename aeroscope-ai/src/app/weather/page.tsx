@@ -11,20 +11,24 @@ import { ParsedMetar } from "@/lib/metarParser";
 export default function WeatherPage() {
   const [metars, setMetars] = useState<ParsedMetar[]>([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
   const [query, setQuery] = useState("");
 
   const weatherTileUrl = process.env.NEXT_PUBLIC_WEATHER_TILE_URL;
 
   const fetchWeather = async () => {
     setLoading(true);
+    setError(null);
     try {
       const res = await fetch("/api/weather");
       const json = await res.json();
       if (res.ok && Array.isArray(json.data)) {
         setMetars(json.data);
+      } else {
+        setError(json.error?.message || "Failed to fetch METAR weather observations.");
       }
     } catch {
-      // Fallback
+      setError("Network error connecting to NOAA weather service.");
     } finally {
       setLoading(false);
     }
@@ -71,6 +75,16 @@ export default function WeatherPage() {
           </Button>
         </div>
       </div>
+
+      {/* Weather Error State Display Banner */}
+      {error && (
+        <div className="p-4 bg-red-950/80 border border-red-800 rounded-xl text-xs text-red-200 flex items-center justify-between">
+          <span>⚠️ {error}</span>
+          <Button onClick={fetchWeather} size="sm" variant="outline" className="h-7 text-xs border-red-800 bg-red-900 text-white">
+            Retry Sync
+          </Button>
+        </div>
+      )}
 
       {/* Requirement 4: Weather Overlay Tile Source Notice */}
       <div className="p-4 bg-slate-900/80 border border-slate-800 rounded-xl flex items-start justify-between gap-4 text-xs text-slate-300">

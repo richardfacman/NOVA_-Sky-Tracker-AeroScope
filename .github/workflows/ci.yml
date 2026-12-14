@@ -1,0 +1,57 @@
+name: NOVA CI Pipeline
+
+on:
+  push:
+    branches: [ nova-dev, main ]
+  pull_request:
+    branches: [ nova-dev, main ]
+
+jobs:
+  android-build-and-test:
+    name: Android Build & JVM Unit Test Suite
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: gradle
+
+      - name: Run Astronomy & Android Unit Tests
+        run: ./gradlew :astronomy:test :app:test --stacktrace
+
+      - name: Build Android Debug APK
+        run: ./gradlew :app:assembleDebug
+
+  aeroscope-backend-test:
+    name: Next.js Backend Typecheck, Lint & Vitest
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: aeroscope-ai
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: aeroscope-ai/package-lock.json
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: TypeScript Typecheck
+        run: npm run typecheck
+
+      - name: ESLint Check
+        run: npm run lint
+
+      - name: Run Vitest Unit & Integration Tests
+        run: npm test
